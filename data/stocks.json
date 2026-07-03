@@ -1,0 +1,6 @@
+{
+  "updated_at": "等待 GitHub Actions 生成",
+  "title": "等待自动更新",
+  "summary": "上传 .github/workflows/update-stocks.yml 和 scripts/update_stocks.py 后，手动运行一次 Actions，就会生成真实行情。",
+  "stocks": []
+}

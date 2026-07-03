@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>梁希栋 · 每日秩序与市场简报</title>
+  <style>
+    :root{
+      --bg0:#07110d;
+      --bg1:#0b1b14;
+      --bg2:#eef7ef;
+      --ink:#10231a;
+      --muted:#65776d;
+      --white:rgba(255,255,255,.78);
+      --glass:rgba(255,255,255,.58);
+      --glass-dark:rgba(7,22,16,.58);
+      --line:rgba(255,255,255,.46);
+      --line-dark:rgba(255,255,255,.14);
+      --green:#1f8f5a;
+      --green2:#7ad39b;
+      --gold:#d6a94c;
+      --red:#d85f5f;
+      --blue:#5c91d8;
+      --shadow:0 28px 80px rgba(18,55,36,.18);
+      --shadow-dark:0 28px 80px rgba(0,0,0,.28);
+      --radius:30px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{min-height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI","Noto Sans SC","PingFang SC",Arial,sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(122,211,155,.30), transparent 28%),
+        radial-gradient(circle at 84% 5%, rgba(214,169,76,.20), transparent 26%),
+        radial-gradient(circle at 75% 88%, rgba(92,145,216,.14), transparent 30%),
+        linear-gradient(135deg,#eef7ef 0%,#dceee2 48%,#f8f5ea 100%);
+      overflow-x:hidden;
+    }
+
+    .mesh{
+      position:fixed; inset:0; pointer-events:none; z-index:-5;
+      background-image:
+        linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.42), transparent 82%);
+    }
+    .orb{
+      position:fixed; border-radius:999px; z-index:-4; pointer-events:none;
+      background:rgba(255,255,255,.34); filter:blur(2px);
+      animation:float 22s ease-in-out infinite alternate;
+    }
+    .o1{width:320px;height:170px;left:-90px;top:150px}
+    .o2{width:280px;height:150px;right:-70px;top:300px;animation-duration:27s}
+    .o3{width:230px;height:120px;left:44%;bottom:70px;animation-duration:24s}
+    @keyframes float{to{transform:translateY(-36px)}}
+
+    .app{width:min(1220px,calc(100% - 28px)); margin:0 auto; padding:18px 0 38px}
+    .glass{
+      background:linear-gradient(135deg,rgba(255,255,255,.70),rgba(255,255,255,.38));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.78), inset 0 -1px 0 rgba(255,255,255,.18);
+      backdrop-filter:blur(24px) saturate(145%);
+      -webkit-backdrop-filter:blur(24px) saturate(145%);
+    }
+
+    .topbar{
+      position:sticky; top:12px; z-index:30;
+      border-radius:28px; padding:12px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.02em}
+    .mark{
+      width:44px;height:44px;border-radius:17px;display:grid;place-items:center;color:white;
+      background:linear-gradient(135deg,#123c2a,#2a9b63 60%,#8bd49f);
+      box-shadow:0 16px 30px rgba(31,143,90,.25), inset 0 1px 0 rgba(255,255,255,.35);
+      font-size:22px;
+    }
+    .brand-title{font-size:17px}
+    .status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:700}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 18px var(--green2)}
+    button,a,input,textarea{font:inherit}
+    .btn{
+      border:1px solid rgba(255,255,255,.66);
+      background:rgba(255,255,255,.52);
+      color:var(--ink);
+      border-radius:999px;
+      padding:10px 14px;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      font-weight:800;
+      box-shadow:0 8px 18px rgba(18,55,36,.10), inset 0 1px 0 rgba(255,255,255,.72);
+      transition:.18s transform,.18s background,.18s opacity;
+      -webkit-tap-highlight-color:transparent;
+      white-space:nowrap;
+    }
+    .btn:hover{background:rgba(255,255,255,.72)}
+    .btn:active{transform:scale(.97)}
+    .btn.primary{
+      color:white;
+      background:linear-gradient(135deg,#1e7c4f,#2fab6a 58%,#91d99f);
+      border-color:rgba(255,255,255,.42);
+      box-shadow:0 14px 28px rgba(31,143,90,.24), inset 0 1px 0 rgba(255,255,255,.34);
+    }
+    .btn.dark{
+      color:#f5fff8;
+      background:linear-gradient(135deg,#07140f,#153625);
+      border-color:rgba(255,255,255,.16);
+    }
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+    .hero{
+      margin:20px 0 14px;
+      border-radius:40px;
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; right:-70px; top:-70px; width:260px; height:260px; border-radius:50%;
+      background:radial-gradient(circle,rgba(255,255,255,.62),transparent 70%);
+    }
+    .hero:after{
+      content:"";
+      position:absolute; left:18px; bottom:-120px; width:340px; height:210px; border-radius:999px;
+      background:radial-gradient(circle,rgba(122,211,155,.28),transparent 70%);
+    }
+    .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:900}
+    h1{font-size:clamp(36px,6vw,72px);line-height:.95;margin:8px 0 10px;letter-spacing:-.055em}
+    .hero p{margin:0;color:var(--muted);font-size:17px;line-height:1.58;max-width:820px}
+    .chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .chip{
+      border:1px solid rgba(255,255,255,.62);
+      background:rgba(255,255,255,.42);
+      border-radius:999px;
+      padding:9px 12px;
+      font-weight:780;
+      color:#315747;
+    }
+
+    .layout{display:grid; grid-template-columns:.78fr 1.22fr; gap:14px; align-items:start}
+    .panel{border-radius:var(--radius); padding:16px}
+    .panel-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+    h2{margin:0;font-size:24px;letter-spacing:-.03em}
+    .sub{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.45}
+
+    .ring{
+      width:230px;height:230px;border-radius:50%;margin:12px auto;
+      display:grid;place-items:center;position:relative;
+      background:conic-gradient(var(--green) 0deg, rgba(255,255,255,.58) 0deg);
+      box-shadow:0 18px 42px rgba(31,143,90,.14), inset 0 0 28px rgba(255,255,255,.64);
+    }
+    .ring:before{
+      content:"";position:absolute;inset:18px;border-radius:50%;
+      background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.46));
+      border:1px solid rgba(255,255,255,.68);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.82);
+    }
+    .ring-face{position:relative;z-index:1;text-align:center}
+    .ring-face .icon{font-size:52px;display:block;margin-bottom:6px}
+    .ring-face strong{font-size:42px;line-height:1;letter-spacing:-.05em}
+    .ring-face span:last-child{display:block;color:var(--muted);font-size:13px;font-weight:780;margin-top:6px}
+    .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+    .stat-card{
+      border-radius:20px;padding:12px;
+      background:rgba(255,255,255,.40);
+      border:1px solid rgba(255,255,255,.58);
+      text-align:left;
+    }
+    .stat-card span{display:block;color:var(--muted);font-size:12px;font-weight:780}
+    .stat-card b{font-size:23px;letter-spacing:-.03em}
+
+    .task-list{display:grid;gap:10px}
+    .task{
+      display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+      border-radius:24px;padding:14px;
+      background:rgba(255,255,255,.40);
+      border:1px solid rgba(255,255,255,.58);
+      transition:.18s transform,.18s background,.18s border-color;
+    }
+    .task:hover{transform:translateY(-1px);background:rgba(255,255,255,.56)}
+    .task.done{
+      background:linear-gradient(135deg,rgba(217,246,229,.68),rgba(255,255,255,.44));
+      border-color:rgba(31,143,90,.28);
+    }
+    .check{
+      width:46px;height:46px;border-radius:18px;border:1px solid rgba(255,255,255,.72);
+      background:rgba(255,255,255,.58);
+      display:grid;place-items:center;
+      cursor:pointer;
+      color:transparent;
+      font-size:21px;font-weight:900;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.76), 0 8px 18px rgba(18,55,36,.08);
+    }
+    .task.done .check{
+      color:white;background:linear-gradient(135deg,#1e7c4f,#2fab6a 58%,#91d99f);
+      border-color:rgba(255,255,255,.55);
+    }
+    .task h3{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+    .task p{margin:0;color:var(--muted);font-size:13px;line-height:1.42}
+    .task-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .tag{
+      border:1px solid rgba(255,255,255,.62);
+      background:rgba(255,255,255,.42);
+      border-radius:999px;padding:7px 10px;
+      color:#32624e;font-size:12px;font-weight:820;white-space:nowrap;
+    }
+
+    textarea,input{
+      border:none;outline:none;color:var(--ink);
+      background:rgba(255,255,255,.50);
+      border:1px solid rgba(255,255,255,.62);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.75);
+    }
+    textarea{
+      width:100%;min-height:105px;resize:vertical;border-radius:24px;padding:14px 16px;line-height:1.5;
+    }
+    input{
+      border-radius:999px;padding:11px 14px;width:100%;
+    }
+    textarea::placeholder,input::placeholder{color:#8c9d93}
+
+    .notes{margin-top:14px}
+    .week{margin-top:14px}
+    .history{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+    .day{
+      min-height:58px;border-radius:18px;background:rgba(255,255,255,.40);
+      border:1px solid rgba(255,255,255,.58);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:850;
+    }
+    .day small{color:var(--muted);font-size:11px}
+    .day.full{background:linear-gradient(135deg,rgba(31,143,90,.22),rgba(217,246,229,.72))}
+    .day.today{outline:2px solid rgba(31,143,90,.25)}
+
+    .market-panel{
+      margin-top:14px;
+      color:#f4fff7;
+      background:
+        radial-gradient(circle at 12% 8%,rgba(122,211,155,.18),transparent 28%),
+        radial-gradient(circle at 88% 8%,rgba(214,169,76,.12),transparent 26%),
+        linear-gradient(135deg,rgba(5,18,13,.82),rgba(12,36,25,.72));
+      border:1px solid var(--line-dark);
+      box-shadow:var(--shadow-dark), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .market-panel .kicker{color:#9ee8b4}
+    .market-panel .sub{color:rgba(244,255,247,.68)}
+    .market-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .ticker-editor{
+      display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:12px 0;
+    }
+    .ticker-editor input{
+      background:rgba(255,255,255,.10);
+      border-color:rgba(255,255,255,.16);
+      color:#f4fff7;
+    }
+    .ticker-editor input::placeholder{color:rgba(244,255,247,.45)}
+    .market-summary{
+      border-radius:24px;padding:14px;margin:12px 0;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .summary-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .summary-title h3{margin:0;font-size:20px}
+    .summary-title span{color:rgba(244,255,247,.60);font-size:12px;font-weight:760}
+    .summary-text{margin:8px 0 0;line-height:1.55;color:rgba(244,255,247,.82)}
+    .stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+    .stock{
+      border-radius:22px;padding:13px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      min-height:124px;
+    }
+    .stock-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .stock b{font-size:17px}
+    .stock small{display:block;color:rgba(244,255,247,.56);font-weight:720;margin-top:2px}
+    .price{font-size:26px;font-weight:900;margin-top:12px;letter-spacing:-.04em}
+    .change{display:inline-flex;margin-top:6px;border-radius:999px;padding:6px 9px;font-weight:850;font-size:12px}
+    .up{color:#dfffe7;background:rgba(50,190,100,.22)}
+    .down{color:#ffe7e7;background:rgba(216,95,95,.24)}
+    .flat{color:#f6f6f6;background:rgba(255,255,255,.12)}
+    .stock.error{opacity:.76}
+    .loader{
+      width:18px;height:18px;border-radius:50%;
+      border:2px solid rgba(255,255,255,.25);border-top-color:#9ee8b4;
+      animation:spin .8s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .fineprint{
+      margin-top:10px;color:rgba(244,255,247,.50);font-size:12px;line-height:1.45;
+    }
+    .link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .market-panel a.btn{color:#f4fff7;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16)}
+
+    .toast{
+      position:fixed;left:50%;bottom:24px;z-index:60;
+      transform:translateX(-50%) translateY(26px);
+      opacity:0;pointer-events:none;
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.70);
+      border-radius:18px;
+      padding:12px 16px;
+      box-shadow:var(--shadow);
+      font-weight:850;color:#276746;
+      transition:.24s;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .leaf-pop{
+      position:fixed;z-index:70;pointer-events:none;font-size:26px;
+      animation:popLeaf 1s ease-out forwards;
+    }
+    @keyframes popLeaf{
+      0%{opacity:0;transform:translate(-50%,10px) scale(.6) rotate(0)}
+      20%{opacity:1}
+      100%{opacity:0;transform:translate(-50%,-90px) scale(1.15) rotate(18deg)}
+    }
+
+    @media(max-width:980px){
+      .layout{grid-template-columns:1fr}
+      .topbar{position:static}
+    }
+    @media(max-width:620px){
+      .app{width:min(100% - 18px,1220px);padding-top:10px}
+      .hero{padding:20px;border-radius:30px}
+      .task{grid-template-columns:auto 1fr}
+      .task-meta{grid-column:1/-1;justify-content:flex-start}
+      .ticker-editor{grid-template-columns:1fr}
+      .history{grid-template-columns:repeat(4,1fr)}
+      .ring{width:205px;height:205px}
+    }
+  </style>
+</head>
+<body>
+  <div class="mesh"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <main class="app">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="mark">栋</div>
+        <div>
+          <div class="brand-title">梁希栋 · 每日秩序</div>
+          <div class="sub" style="margin:1px 0 0;font-size:12px">Routine · Family · Market Brief</div>
+        </div>
+      </div>
+      <div class="status">
+        <span class="dot"></span>
+        <span id="dateText">--</span>
+        <b id="clock">00:00</b>
+      </div>
+      <button class="btn" id="resetToday">↻ 重置今日</button>
+    </header>
+
+    <section class="hero glass">
+      <div class="kicker">Liquid Glass Dashboard</div>
+      <h1>稳一点，清楚一点，每天完成关键事</h1>
+      <p>给梁希栋的 GitHub Pages 单文件打卡系统：运动、看书、监督孩子，再加一个股票信息自动收集与总结模块。页面会自动保存进度，也会尝试在打开时刷新市场简报。</p>
+      <div class="chip-row">
+        <span class="chip">🏃 运动</span>
+        <span class="chip">📖 看书</span>
+        <span class="chip">👨‍👧‍👦 监督孩子</span>
+        <span class="chip">📈 今日股票简报</span>
+        <span class="chip">💾 本地自动保存</span>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside>
+        <article class="panel glass">
+          <div class="kicker">Daily Progress</div>
+          <h2>今日完成度</h2>
+          <div class="ring" id="ring">
+            <div class="ring-face">
+              <span class="icon" id="progressIcon">🌱</span>
+              <strong id="percent">0%</strong>
+              <span id="statusText">等待开始</span>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><span>今日任务</span><b><em id="doneCount">0</em>/3</b></div>
+            <div class="stat-card"><span>连续完成</span><b><em id="streak">0</em>天</b></div>
+          </div>
+        </article>
+
+        <article class="panel glass week">
+          <div class="kicker">Last 7 Days</div>
+          <h2>最近7天</h2>
+          <div class="history" id="history"></div>
+        </article>
+
+        <article class="panel glass notes">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Daily Notes</div>
+              <h2>今日备注</h2>
+              <div class="sub">记录运动、阅读、孩子学习情况或重要事项。</div>
+            </div>
+            <button class="btn" id="clearNotes">清空</button>
+          </div>
+          <textarea id="notes" placeholder="例如：今天监督 Oscar/Flora 的阅读、数学、项目进度；晚上看书30分钟。"></textarea>
+        </article>
+      </aside>
+
+      <section>
+        <article class="panel glass">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Today's Routine</div>
+              <h2>今日任务</h2>
+              <div class="sub">基础、实用，不花哨。三件事做完就算今天过关。</div>
+            </div>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </article>
+
+        <article class="panel market-panel" id="market">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Auto Market Brief</div>
+              <h2>今日股票信息与整理总结</h2>
+              <div class="sub">GitHub Actions 版本：每天自动生成 stocks.json，网页读取本仓库行情文件。</div>
+            </div>
+            <div class="market-actions">
+              <button class="btn primary" id="refreshStocks">刷新行情</button>
+              <button class="btn dark" id="resetTickers">恢复默认</button>
+            </div>
+          </div>
+
+          <div class="ticker-editor">
+            <input id="tickerInput" placeholder="输入股票代码，用逗号分隔：AAPL,MSFT,NVDA,0700.HK,^HSI,000001.SS" />
+            <button class="btn primary" id="saveTickers">保存股票池</button>
+            <button class="btn" id="openFinance">打开财经页</button>
+          </div>
+
+          <div class="market-summary">
+            <div class="summary-title">
+              <h3 id="summaryTitle">等待刷新</h3>
+              <span id="summaryTime">--</span>
+            </div>
+            <p class="summary-text" id="summaryText">点击“刷新行情”，页面会尝试收集股票价格、涨跌幅，并整理成简短市场摘要。</p>
+            <div class="link-row" id="financeLinks"></div>
+          </div>
+
+          <div class="stock-grid" id="stockGrid"></div>
+
+          <div class="fineprint">
+            说明：这是给个人整理信息用的静态网页，不构成投资建议。行情由 GitHub Actions 定时生成到 data/stocks.json，网页只读取本仓库文件，因此避开浏览器 CORS 问题。
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">已保存</div>
+
+  <script>
+    const TASKS = [
+      { title:"运动", desc:"完成一次运动：快走、跑步、力量、游泳或其他稳定锻炼。", tag:"Health", icon:"🏃" },
+      { title:"看书", desc:"至少阅读一段时间，保持输入和思考。", tag:"Reading", icon:"📖" },
+      { title:"监督孩子", desc:"检查 Oscar / Flora 今日计划：阅读、数学、软件打卡、项目进度，做一次简短沟通。", tag:"Family", icon:"👨‍👧‍👦" }
+    ];
+
+    const DEFAULT_TICKERS = ["SPY","QQQ","AAPL","MSFT","NVDA","TSLA","BABA","0700.HK","9988.HK","^HSI","000001.SS"];
+    const NAMES = {
+      "SPY":"标普500 ETF", "QQQ":"纳指100 ETF", "AAPL":"Apple", "MSFT":"Microsoft",
+      "NVDA":"NVIDIA", "TSLA":"Tesla", "BABA":"Alibaba ADR", "0700.HK":"腾讯控股",
+      "9988.HK":"阿里巴巴-SW", "^HSI":"恒生指数", "000001.SS":"上证指数"
+    };
+
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+    };
+
+    const storageKey = "liang-xidong-dashboard-v1";
+    let state = JSON.parse(localStorage.getItem(storageKey) || "null") || {
+      date: todayKey(),
+      done: TASKS.map(()=>false),
+      notes:"",
+      streak:0,
+      lastFullDate:"",
+      history:{},
+      tickers: DEFAULT_TICKERS,
+      lastStocks:[]
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function normalize(){
+      if(!state.history) state.history = {};
+      if(!Array.isArray(state.tickers) || state.tickers.length === 0) state.tickers = DEFAULT_TICKERS;
+      if(state.date !== todayKey()){
+        state.date = todayKey();
+        state.done = TASKS.map(()=>false);
+        state.notes = "";
+      }
+      if(!Array.isArray(state.done) || state.done.length !== TASKS.length){
+        state.done = TASKS.map(()=>false);
+      }
+    }
+    function save(){ localStorage.setItem(storageKey, JSON.stringify(state)); }
+
+    function toast(text){
+      const t = $("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(()=>t.classList.remove("show"), 1600);
+    }
+
+    function popLeaves(){
+      for(let i=0;i<5;i++){
+        const leaf = document.createElement("div");
+        leaf.className = "leaf-pop";
+        leaf.textContent = ["🌿","🍃","✓","•"][Math.floor(Math.random()*4)];
+        leaf.style.left = (30 + Math.random()*40) + "%";
+        leaf.style.top = (58 + Math.random()*18) + "%";
+        leaf.style.animationDelay = (i*.07) + "s";
+        document.body.appendChild(leaf);
+        setTimeout(()=>leaf.remove(),1200);
+      }
+    }
+
+    function updateStreak(){
+      const full = state.done.every(Boolean);
+      state.history[todayKey()] = state.done.filter(Boolean).length;
+      if(full && state.lastFullDate !== todayKey()){
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        const yKey = `${y.getFullYear()}-${y.getMonth()+1}-${y.getDate()}`;
+        state.streak = state.lastFullDate === yKey ? state.streak + 1 : 1;
+        state.lastFullDate = todayKey();
+        toast("今天三项完成，连续完成 +1");
+        popLeaves();
+      }
+    }
+
+    function renderTasks(){
+      const list = $("taskList");
+      list.innerHTML = "";
+      TASKS.forEach((task,i)=>{
+        const el = document.createElement("article");
+        el.className = "task" + (state.done[i] ? " done" : "");
+        el.innerHTML = `
+          <button class="check" aria-label="完成${task.title}">${state.done[i] ? "✓" : "✓"}</button>
+          <div>
+            <h3>${task.icon} ${task.title}</h3>
+            <p>${task.desc}</p>
+          </div>
+          <div class="task-meta"><span class="tag">${task.tag}</span></div>
+        `;
+        el.querySelector(".check").addEventListener("click",()=>{
+          state.done[i] = !state.done[i];
+          toast(state.done[i] ? `已完成：${task.title}` : `已取消：${task.title}`);
+          updateStreak();
+          save();
+          render();
+        });
+        list.appendChild(el);
+      });
+    }
+
+    function renderProgress(){
+      const count = state.done.filter(Boolean).length;
+      const pct = Math.round(count / TASKS.length * 100);
+      $("doneCount").textContent = count;
+      $("percent").textContent = pct + "%";
+      $("streak").textContent = state.streak || 0;
+      $("ring").style.background = `conic-gradient(var(--green) ${pct*3.6}deg, rgba(255,255,255,.58) 0deg)`;
+      $("progressIcon").textContent = pct === 100 ? "✅" : pct >= 67 ? "🌿" : pct > 0 ? "🌱" : "•";
+      $("statusText").textContent = pct === 100 ? "今日完成" : pct >= 67 ? "接近完成" : pct > 0 ? "正在推进" : "等待开始";
+    }
+
+    function renderHistory(){
+      const wrap = $("history");
+      wrap.innerHTML = "";
+      const today = new Date();
+      for(let i=6;i>=0;i--){
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const key = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+        const count = state.history?.[key] || 0;
+        const el = document.createElement("div");
+        el.className = "day" + (count >= TASKS.length ? " full" : "") + (key === todayKey() ? " today" : "");
+        el.innerHTML = `<b>${count}/${TASKS.length}</b><small>${d.getMonth()+1}/${d.getDate()}</small>`;
+        wrap.appendChild(el);
+      }
+    }
+
+    function renderNotes(){
+      $("notes").value = state.notes || "";
+    }
+
+    function renderClock(){
+      const d = new Date();
+      $("clock").textContent = d.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});
+      $("dateText").textContent = d.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"short"});
+    }
+
+    function render(){
+      normalize();
+      renderTasks();
+      renderProgress();
+      renderHistory();
+      renderNotes();
+      renderClock();
+      $("tickerInput").value = state.tickers.join(",");
+      renderFinanceLinks();
+      save();
+    }
+
+
+    function symbolUrl(sym){
+      return `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}`;
+    }
+
+    function renderFinanceLinks(){
+      const box = $("financeLinks");
+      box.innerHTML = "";
+      state.tickers.slice(0,8).forEach(sym=>{
+        const a = document.createElement("a");
+        a.className = "btn";
+        a.href = symbolUrl(sym);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = `${sym} ↗`;
+        box.appendChild(a);
+      });
+    }
+
+    function fmt(n){
+      if(typeof n !== "number" || !isFinite(n)) return "--";
+      return n >= 1000 ? n.toLocaleString(undefined,{maximumFractionDigits:2}) : n.toFixed(2);
+    }
+    function pct(n){
+      if(typeof n !== "number" || !isFinite(n)) return "--";
+      const sign = n > 0 ? "+" : "";
+      return sign + n.toFixed(2) + "%";
+    }
+
+    function renderStockSkeleton(){
+      const grid = $("stockGrid");
+      grid.innerHTML = "";
+      state.tickers.forEach(sym=>{
+        const el = document.createElement("article");
+        el.className = "stock";
+        el.innerHTML = `
+          <div class="stock-head">
+            <div><b>${sym}</b><small>${NAMES[sym] || "Loading"}</small></div>
+            <div class="loader"></div>
+          </div>
+          <div class="price">--</div>
+          <span class="change flat">读取 stocks.json 中</span>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function renderStocks(results){
+      const grid = $("stockGrid");
+      grid.innerHTML = "";
+      results.forEach(item=>{
+        const el = document.createElement("article");
+        if(!item.ok){
+          el.className = "stock error";
+          el.innerHTML = `
+            <div class="stock-head">
+              <div><b>${item.symbol}</b><small>${item.name || NAMES[item.symbol] || "无数据"}</small></div>
+              <a class="btn" href="${symbolUrl(item.symbol)}" target="_blank" rel="noopener noreferrer">打开 ↗</a>
+            </div>
+            <div class="price">--</div>
+            <span class="change flat">无数据</span>`;
+          grid.appendChild(el);
+          return;
+        }
+        const cls = item.changePct > 0.05 ? "up" : item.changePct < -0.05 ? "down" : "flat";
+        const sign = item.change > 0 ? "+" : "";
+        el.className = "stock";
+        el.innerHTML = `
+          <div class="stock-head">
+            <div><b>${item.symbol}</b><small>${item.name || item.symbol}${item.currency ? " · " + item.currency : ""}</small></div>
+            <a class="btn" href="${symbolUrl(item.symbol)}" target="_blank" rel="noopener noreferrer">打开 ↗</a>
+          </div>
+          <div class="price">${fmt(item.price)}</div>
+          <span class="change ${cls}">${sign}${fmt(item.change)} · ${pct(item.changePct)}</span>`;
+        grid.appendChild(el);
+      });
+    }
+
+    async function refreshStocks(){
+      $("summaryTitle").textContent = "正在读取 stocks.json";
+      $("summaryText").textContent = "正在读取 GitHub Actions 自动生成的行情文件……";
+      $("summaryTime").textContent = new Date().toLocaleString("zh-CN",{hour12:false});
+      renderStockSkeleton();
+
+      try{
+        const res = await fetch("./data/stocks.json?ts=" + Date.now(), {cache:"no-store"});
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const results = data.stocks || [];
+        state.lastStocks = results;
+        $("summaryTitle").textContent = data.title || "今日市场摘要";
+        $("summaryText").textContent = data.summary || "已读取行情文件。";
+        $("summaryTime").textContent = "更新：" + (data.updated_at || "--");
+        renderStocks(results);
+        save();
+        toast("市场简报已读取");
+      }catch(err){
+        $("summaryTitle").textContent = "读取 stocks.json 失败";
+        $("summaryText").textContent = "需要把 data/stocks.json 和 .github/workflows/update-stocks.yml 一起上传，并等待 GitHub Actions 运行成功。";
+        $("summaryTime").textContent = "错误：" + (err.message || err);
+        renderStocks(state.tickers.map(sym=>({symbol:sym, ok:false, name:NAMES[sym] || sym})));
+      }
+    }
+
+    $("notes").addEventListener("input", e=>{
+      state.notes = e.target.value;
+      save();
+    });
+    $("clearNotes").addEventListener("click",()=>{
+      state.notes = "";
+      renderNotes();
+      save();
+      toast("备注已清空");
+    });
+    $("resetToday").addEventListener("click",()=>{
+      if(confirm("确定重置今天的任务吗？")){
+        state.done = TASKS.map(()=>false);
+        state.history[todayKey()] = 0;
+        save();
+        render();
+        toast("今日已重置");
+      }
+    });
+    $("saveTickers").addEventListener("click",()=>{
+      const list = $("tickerInput").value.split(",").map(s=>s.trim()).filter(Boolean);
+      if(list.length === 0){ toast("股票池不能为空"); return; }
+      state.tickers = [...new Set(list)];
+      save();
+      render();
+      toast("股票池已保存");
+      refreshStocks();
+    });
+    $("resetTickers").addEventListener("click",()=>{
+      state.tickers = DEFAULT_TICKERS.slice();
+      save();
+      render();
+      refreshStocks();
+    });
+    $("openFinance").addEventListener("click",()=>{
+      window.open("https://finance.yahoo.com/markets/stocks/most-active/", "_blank", "noopener,noreferrer");
+    });
+    $("refreshStocks").addEventListener("click", refreshStocks);
+
+    setInterval(renderClock, 1000);
+    normalize();
+    render();
+    setTimeout(refreshStocks, 500);
+  </script>
+</body>
+</html>
